@@ -1,0 +1,2 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { GameService } from '../src/services/game.js';
+test('Arcade match state transitions through stages and completion',()=>{const g=new GameService();const m=g.start({id:4,mode:'arcade',map:'tutorial',players:[{account:2}]});assert.equal(m.state,'loading');g.ready(m.id,2);g.begin(m.id);assert.equal(g.matches.get(m.id).state,'playing');g.score(m.id,25);g.nextStage(m.id);assert.equal(g.matches.get(m.id).stage,2);g.finish(m.id);assert.equal(g.matches.get(m.id).state,'finished');});

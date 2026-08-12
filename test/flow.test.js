@@ -1,0 +1,4 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { Codec } from '../src/protocol/codec.js'; import { RoomService } from '../src/services/rooms.js'; import { roomDto, roomList } from '../src/protocol/rooms.js';
+test('Proud user frame survives encode/decode with binary payload',()=>{const c=new Codec();const encoded=c.encode(60034,Buffer.from([1,2,3]),false);const decoded=c.decode(encoded).frames[0];assert.equal(decoded.opcode,60034);assert.equal(decoded.core,false);assert.deepEqual(decoded.payload,Buffer.from([1,2,3]));});
+test('room DTO and compressed room list are non-empty protocol payloads',()=>{const service=new RoomService();const room=service.create(7,{name:'Story Room',maxPlayers:1});assert.ok(roomDto(room).length>20);assert.ok(roomList([room]).length>10);});

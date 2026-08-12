@@ -1,0 +1,3 @@
+import { readScalar, readString } from './auth.js';
+export function readGameLogin(data) { const s={p:0}; const unk1=data.readUInt32LE(s.p); s.p+=4; const username=readString(data,s); const n=readScalar(data); const version=[]; for(let i=0;i<n;i++){version.push(data.readUInt16LE(s.p));s.p+=2;} const unk3=data.readUInt32LE(s.p);s.p+=4; const accountId=data.readBigUInt64LE(s.p);s.p+=8; const sessionId=readString(data,s); return {unk1,username,version,unk3,accountId,sessionId}; }
+export function gameLoginAck(accountId,result=0){const b=Buffer.alloc(20);b.writeBigUInt64LE(BigInt(accountId),0);b.writeUInt32LE(result,8);return b;}

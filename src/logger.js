@@ -1,0 +1,1 @@
+export function createLogger() { const write = (level, message, meta = {}) => console.log(JSON.stringify({ time: new Date().toISOString(), level, message, ...meta })); return { info:(m,x)=>write('info',m,x), warn:(m,x)=>write('warn',m,x), error:(m,x)=>write('error',m,x), debug:(m,x)=>write('debug',m,x) }; }

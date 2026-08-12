@@ -1,0 +1,20 @@
+{
+  "name": "s4league-v1139-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test",
+    "migrate": "node scripts/migrate.js",
+    "smoke:handshake": "node scripts/handshake-smoke.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "lzo1x": "^1.0.1"
+  }
+}
